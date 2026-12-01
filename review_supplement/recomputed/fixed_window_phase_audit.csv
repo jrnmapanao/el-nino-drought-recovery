@@ -1,0 +1,14 @@
+episode_id,neutral_months,la_nina_months,months_overlapping_control_windows
+EN_198204,0,0,0
+EN_198609,0,0,0
+EN_199105,0,0,0
+EN_199409,4,2,0
+EN_199705,0,0,0
+EN_200206,4,0,3
+EN_200407,5,0,0
+EN_200609,4,4,0
+EN_200907,2,2,0
+EN_201410,0,0,0
+EN_201809,3,0,0
+EN_201911,4,4,0
+EN_202305,0,0,0
