@@ -1,0 +1,18 @@
+{
+  "raw_records": 101520,
+  "grid_cells": 188,
+  "months": 540,
+  "el_nino_episodes": 13,
+  "la_nina_episodes": 14,
+  "cell_episode_sequences": 2444,
+  "selected_patterns": 25,
+  "candidate_patterns": 42,
+  "neutral_control_windows": 37,
+  "valid_reference_fits": 2256,
+  "total_reference_fits": 2256,
+  "loeo_folds": 13,
+  "surrogates": 200,
+  "bootstrap_replicates": 1000,
+  "tests": "60 exhaustive comparisons passed",
+  "status": "completed retrospective episode analysis; no prospective or LGU validation"
+}

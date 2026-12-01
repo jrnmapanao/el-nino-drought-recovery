@@ -1,0 +1,66 @@
+[
+  {
+    "file": "01_enso_timeline.png",
+    "caption": "Archived NOAA ERSSTv5 ONI classifications. Colours denote historical episodes, not declaration dates."
+  },
+  {
+    "file": "02_onset_heatmap.png",
+    "caption": "Percent of 188 cells with SPI3 \u2264 \u22121. Fixed 13-month windows can include post-episode conditions; they are not always wholly El Ni\u00f1o months."
+  },
+  {
+    "file": "03_episode_burden.png",
+    "caption": "Equal-cell mean within each fixed 13-month window. This is rainfall drought, not measured agricultural damage."
+  },
+  {
+    "file": "04_pattern_support.png",
+    "caption": "D = drought, M = mild deficit, N = non-deficit. Arrows join state runs of variable duration. Error bars are descriptive whole-episode bootstrap intervals."
+  },
+  {
+    "file": "05_pattern_episode_heatmap.png",
+    "caption": "Support is the fraction of cells matching the sequence at least once in the fixed window. Patterns overlap and are not exclusive classes."
+  },
+  {
+    "file": "06_behaviour_maps.png",
+    "caption": "Native grid-centre maps: frequency across 13 fixed episode-aligned windows. Return requires SPI3 \u2265 0 after a drought state. Renewed drought additionally requires a later drought state. No interpolation or municipal attribution."
+  },
+  {
+    "file": "07_episode_maps.png",
+    "caption": "Every panel uses the same drought-month scale and fixed window length; changes are geographic evidence, not independent spatial replications."
+  },
+  {
+    "file": "08_episode_stability.png",
+    "caption": "Only folds that select a pattern in the other 12 episodes count as selected. Recurrence counts a held-out support of at least 10%; no forward forecast is evaluated."
+  },
+  {
+    "file": "09_neutral_comparison.png",
+    "caption": "Controls are 37 unique 13-month wholly neutral windows, matched on start calendar month. Control windows overlap; contrasts are descriptive associations and not causal estimates."
+  },
+  {
+    "file": "10_run_durations.png",
+    "caption": "Boundary-censored runs are excluded from this chart and retained with flags in the duration table. These pooled durations are descriptive, not independent replicates."
+  },
+  {
+    "file": "11_sensitivity.png",
+    "caption": "Monthly-percentile states are a sensitivity and are not SPI drought classifications. A one-skipped-run variant changes the permitted sequence matches."
+  },
+  {
+    "file": "12_ordering_check.png",
+    "caption": "Surrogates preserve spatial fields and calendar-month distributions but destroy inter-month persistence, including SPI overlap. This is a limited null: high surrogate transition frequency is expected. Nine selected patterns exceed their unadjusted upper 97.5th percentile in this run; this exploratory diagnostic is not multiplicity-adjusted significance or proof of physical mechanisms."
+  },
+  {
+    "file": "13_peak_alignment.png",
+    "caption": "Province equal-cell mean SPI3. Peak uses the first tied maximum ONI season. Alignments are retrospective; subsequent ENSO phases can differ."
+  },
+  {
+    "file": "14_termination_alignment.png",
+    "caption": "Province equal-cell mean SPI3. Peak uses the first tied maximum ONI season. Alignments are retrospective; subsequent ENSO phases can differ."
+  },
+  {
+    "file": "15_actual_episode_heatmap.png",
+    "caption": "Only centre months inside each historical ONI episode. Grey cells are outside the episode, not missing rainfall. Unequal lengths are retained; timing is retrospective."
+  },
+  {
+    "file": "16_actual_episode_behaviours.png",
+    "caption": "All fractions use 188 cells. Return means a non-deficit state after an earlier drought within the episode. Renewed drought requires drought before and after the return. Longer episodes allow more opportunities for transitions; these are descriptive, unequal-duration comparisons."
+  }
+]

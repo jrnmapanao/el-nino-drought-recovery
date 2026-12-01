@@ -1,0 +1,19 @@
+{
+  "station": "Cabanatuan",
+  "period": "1991-2018",
+  "station_lat": 15.471469444444445,
+  "station_lon": 120.9519138888889,
+  "cell_id": "NE_0058",
+  "grid_lat": 15.474998,
+  "grid_lon": 120.975006,
+  "distance_km": 2.505705136761526,
+  "months": 336,
+  "pearson_r": 0.9815592718643673,
+  "monthly_normal_mae_mm": 22.587488333384197,
+  "monthly_normal_rmse_mm": 32.99862113942586,
+  "annual_grid_mm": 1972.080810546875,
+  "annual_station_mm": 1747.3000000000002,
+  "annual_bias_percent": 12.864465778451017,
+  "source": "https://pubfiles.pagasa.dost.gov.ph/pagasaweb/files/cad/CLIMATOLOGICAL%20NORMALS%20(1991-2020)/CABANATUAN.pdf",
+  "limitation": "Climatological seasonal-cycle check, not independent validation of monthly anomalies or SPI states; station inclusion in CHIRPS is unknown."
+}

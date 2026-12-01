@@ -1,0 +1,26 @@
+{
+  "version": "3.0",
+  "title": "When the Rains Fail or Return: Sequential Pattern Mining of Drought Onset and Rainfall Recovery during El Ni\u00f1o",
+  "record": "1981\u20132025",
+  "reference": "1991\u20132020",
+  "primary": "13 months starting at first historical ONI El Ni\u00f1o centre month",
+  "states": {
+    "D": "SPI3 <= -1",
+    "M": "-1 < SPI3 < 0",
+    "N": "SPI3 >= 0"
+  },
+  "patterns": "prefix projection on contiguous state runs, length 2\u20134; each cell-episode counted once",
+  "selection": "equal-episode mean cell support >=0.10 and >=0.10 within at least three episodes",
+  "controls": "13 consecutive neutral centre months; same start calendar month; unique windows",
+  "validation": "leave-one-El-Ni\u00f1o-episode-out; refit reference excluding full held-out episode context and raw SPI warm-up",
+  "sensitivity": [
+    "one skipped run",
+    "monthly rainfall percentile states",
+    "support 5% and 20%",
+    "spatial quadrants"
+  ],
+  "null": "200 calendar-month-preserving permutations of whole spatial SPI fields; exploratory ordering check",
+  "bootstrap": "1000 whole-episode resamples",
+  "status": "retrospective exploratory redesign after earlier results; not prospective validation",
+  "seed": 20261109
+}
