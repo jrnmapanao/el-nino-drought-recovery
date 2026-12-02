@@ -1,8 +1,7 @@
 from pathlib import Path
 import sys,json,itertools
 import numpy as np,pandas as pd
-ROOT=Path(__file__).resolve().parent.parent/'review_source/extracted/episode_v3'
-if not ROOT.exists(): ROOT=Path(__file__).resolve().parent/'episode_v3'
+ROOT=Path(__file__).resolve().parent/'episode_v3'
 sys.path.insert(0,str(ROOT))
 from episode_analysis import runs,calibrate,states
 OUT=Path(__file__).resolve().parent/'results';OUT.mkdir(exist_ok=True)

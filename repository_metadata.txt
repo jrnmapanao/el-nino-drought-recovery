@@ -8,7 +8,7 @@ Version: 2026-11-16
 Description: Analysis extract and code for a retrospective Nueva Ecija rainfall-state study of 188 CHIRPS v3 grid cells and 13 historical El Niño episodes. Includes original mining results, timing records, 1,999-replicate seasonal Markov and block references, window/control and duration sensitivities, calibration audits and a local climatological consistency check.
 Keywords: sequential pattern mining; drought; SPI3; ENSO; Nueva Ecija; CHIRPS
 Funding: No specific grant.
-License: Author to select for original code; source-data terms remain applicable.
+License: MIT for original code (see LICENSE); source-data terms remain applicable.
 Related manuscript: Same title, journal submission in preparation.
 
 Deposit ADM_Replication_Package.zip in an author-controlled research repository

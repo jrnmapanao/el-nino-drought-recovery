@@ -41,11 +41,11 @@ ONI source: https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ensostuff
 PAGASA normal source is recorded in results/station_summary.json.
 Source datasets retain their original terms and attribution requirements.
 This package does not assign a new blanket license to third-party inputs.
-Select an appropriate license for author-created code when depositing.
+Author-created code is released under the MIT License (see LICENSE).
 The included rainfall panel is the analysis extract, not the complete global product.
 
 VALIDATION RECORD
-The complete run_all.py pipeline completed locally on 16 November 2026. Their primary supports
+The complete run_all.py pipeline completed locally on 16 November 2026. The primary supports
 and 13-month neutral differences reproduce the original catalogue numerically.
 All 13 narrower-buffer folds retained 2,256 valid fits. Hosted Colab execution
 has not been observed. The notebook invokes the supplied local scripts.

@@ -1,7 +1,6 @@
 from pathlib import Path
 import pandas as pd,numpy as np,json
-ROOT=Path(__file__).resolve().parent.parent/'review_source/extracted/episode_v3'
-if not ROOT.exists():ROOT=Path(__file__).resolve().parent/'episode_v3'
+ROOT=Path(__file__).resolve().parent/'episode_v3'
 out=Path(__file__).resolve().parent/'results'
 lat=15+28/60+17.29/3600;lon=120+57/60+6.89/3600
 g=pd.read_csv(ROOT/'source_data/grid_cells.csv');dist=((g.latitude-lat)*111.2)**2+((g.longitude-lon)*111.2*np.cos(np.deg2rad(lat)))**2;i=dist.idxmin();c=g.loc[i]

@@ -1,1 +1,99 @@
 # el-nino-drought-recovery
+
+Code, analysis extract and results for the study **"When the Rains Fail or Return: Sequential Pattern Mining of Drought Onset and Rainfall Recovery during El Niño"** (Nueva Ecija, Philippines).
+
+The study converts monthly CHIRPS v3 rainfall for 188 grid cells (1981 to 2025) into three-month Standardized Precipitation Index (SPI3) states. It then mines contiguous state sequences in 13-month windows that start at the first centre month of each of 13 historical El Niño episodes. It compares those sequences with calendar-matched neutral windows, persistence baselines and sensitivity checks.
+
+Status: exploratory, retrospective analysis. Results are descriptive associations, not forecasts or causal estimates.
+
+## Quick start
+
+Requirements: Python 3.12 (the recorded environment). The full pipeline takes about 3 minutes (measured on a single CPU core in a cloud container).
+
+```bash
+git clone <this repository>
+cd el-nino-drought-recovery
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python run_all.py
+```
+
+`run_all.py` overwrites the files in `episode_v3/results`, `results` and `review_supplement/recomputed`. To compare a fresh run with the shipped outputs, work in a copy of the repository, then compare the two folders.
+
+Colab: open `ADM_Replication_Colab.ipynb` and upload a ZIP of this repository when prompted. A hosted Colab run has not been observed. The notebook runs end to end in a local Jupyter kernel.
+
+Check file integrity with `SHA256.json`, which lists a SHA256 checksum for every other file in the repository.
+
+## What `run_all.py` does
+
+| Step | Script | Output |
+|---|---|---|
+| 1 | `episode_v3/episode_analysis.py` | SPI3 fits, D/M/N states, pattern mining, neutral controls, leave-one-episode-out calibration, sensitivity checks |
+| 2 | `episode_v3/episode_core.py` (`main`) | Actual-episode cell behaviour, episode summary and pattern tables |
+| 3 | `episode_v3/episode_baselines.py` | State-frequency and first-order transition baselines |
+| 4 | `complete_analysis.py` | Persistence baselines (1,999 draws each of a seasonal Markov model and a block-resampling model), window and control sensitivity, duration and censoring sensitivity, exclusive drought outcomes, narrower-buffer folds |
+| 5 | `station_check.py` | Comparison of 12 monthly Cabanatuan station normals with the gridded rainfall |
+| 6 | `review_supplement/recompute_review_tables.py` | Full selected catalogue, durations and paired intervals |
+
+## Repository layout
+
+```
+episode_v3/
+  source_data/    analysis extract: monthly rainfall panel, grid cells, boundary, input manifest
+  context/        ONI context file, historical ENSO event register, source provenance
+  results/        original SPI, mining, control, calibration outputs and figures
+results/          added persistence, window/control, duration/censor, outcome and station checks
+review_supplement/  full selected catalogue, durations, conditional intervals, recomputed tables
+complete_analysis.py, station_check.py, run_all.py
+ADM_Replication_Colab.ipynb
+requirements.txt, environment.json, SHA256.json
+```
+
+### Figures and the time-lapse
+
+`run_all.py` does not draw the 16 numbered figures in `episode_v3/results/figures`. They come from `episode_core.plots()`, which you can run separately from the repository root:
+
+```bash
+python -c "import sys; sys.path.insert(0,'episode_v3'); import episode_core; episode_core.plots('episode_v3')"
+```
+
+This takes a few seconds. `Nueva_Ecija_Episode_Time_Lapse.html` is shipped as a finished file. No script in this repository generates it.
+
+## Definitions
+
+- **SPI3** is fitted per grid cell and calendar month on the 1991 to 2020 reference period (gamma fit with a zero-rainfall mass), then transformed to a standard normal score.
+- **States:** D means SPI3 <= -1. M means -1 < SPI3 < 0. N means SPI3 >= 0.
+- **Window:** 13 months from the first centre month of each historical El Niño episode, for all 188 cells (13 × 188 = 2,444 sequences).
+- **Patterns** are contiguous runs of states, such as M > D > M. Support is the share of valid cells whose window contains the pattern.
+- **Neutral controls:** 13-month windows made of Neutral months that start in the same calendar month as an El Niño window (37 windows, 7 distinct neutral spells).
+- Supports and probabilities in the CSV files are proportions, not percentages.
+
+## Data sources and terms
+
+The shipped panel is an analysis extract, not the full source products.
+
+| Input | Source | Terms |
+|---|---|---|
+| CHIRPS v3 monthly rainfall | https://www.chc.ucsb.edu/data/chirps3 | CC BY 4.0 per the CHC page (which also states that copyright is waived). Cite the CHIRPS3 Data Repository (doi:10.15780/G2JQ0P, add your access date) and Funk et al. (2026), Scientific Data 13:718, doi:10.1038/s41597-026-07096-4 |
+| Administrative boundary (Nueva Ecija, ADM2) | https://www.geoboundaries.org/ | geoBoundaries PHL ADM2 metadata lists CC BY 3.0 IGO, with sources NAMRIA, Philippines Statistics Authority and OCHA Philippines (boundary year 2020). Attribute those sources and cite Runfola et al. (2020), PLOS ONE 15(4): e0231866 |
+| Oceanic Niño Index and Niño-3.4 file | https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ensostuff/ONI_v5.php | NOAA Climate Prediction Center |
+| Cabanatuan monthly normals (1991 to 2018) | PAGASA, source recorded in `results/station_summary.json` | PAGASA terms |
+
+`episode_v3/source_data/input_manifest.csv` lists the 47 original source files (45 CHIRPS annual files, the geoBoundaries file and the ONI file) with URLs, sizes and SHA256 hashes.
+
+Known gap: this repository does not include the script that built `monthly_climate_panel.parquet` from the CHIRPS NetCDF files and the boundary. The analysis starts from the supplied extract. Reviewers can verify everything from the extract onward, but not the extraction itself.
+
+## License
+
+Code in this repository is released under the MIT License (`LICENSE`). Third-party inputs and the data tables derived from them keep the terms of their sources listed above. The MIT License does not replace those terms.
+
+## Validation record
+
+- Environment recorded in `environment.json` (Python 3.12.14, numpy 2.3.5, pandas 2.2.3, scipy 1.17.0, matplotlib 3.10.8, pyarrow 26.0.1).
+- A clean re-run of `run_all.py` on Python 3.12.3 with the pinned versions rewrote 59 files (54 CSV, 4 JSON, 1 TXT). All 59 match the shipped files byte for byte.
+- The other shipped files are not regenerated by `run_all.py`: the 16 numbered figures (PNG and PDF), `captions.json`, the time-lapse HTML, the source data and context files, and the copies in `review_supplement` and `review_supplement/replication_source`. The 13 CSV and JSON copies in `review_supplement` match the recomputed tables, and the `replication_source/results` copies match `episode_v3/results`.
+- Running `episode_core.plots()` reproduced 14 of the 16 PNG figures pixel for pixel. Figures 15 and 16 differ in canvas size by a few pixels.
+- The calendar-audit script and the manuscript-figure script (Figures 1 to 4) are not in this repository.
+- An independent reimplementation of SPI3, state assignment and pattern support reproduced the shipped states (101,144 of 101,144 cell-months) and the three focal pattern supports.
+- Not verified: the rainfall extract against the original CHIRPS files, and a hosted Colab run.
