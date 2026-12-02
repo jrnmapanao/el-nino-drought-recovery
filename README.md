@@ -40,13 +40,14 @@ Check file integrity with `SHA256.json`, which lists a SHA256 checksum for every
 
 ```
 episode_v3/
-  source_data/    analysis extract: monthly rainfall panel, grid cells, boundary, input manifest
+  source_data/    analysis extract: monthly rainfall panel, grid cells, boundary, input manifest, documented CHIRPS revisions
   context/        ONI context file, historical ENSO event register, source provenance
   results/        original SPI, mining, control, calibration outputs and figures
 results/          added persistence, window/control, duration/censor, outcome and station checks
 review_supplement/  full selected catalogue, durations, conditional intervals, recomputed tables
 complete_analysis.py, station_check.py, run_all.py
 build_panel.py, requirements_extract.txt   rebuild the rainfall extract from the CHIRPS source files
+download_chirps.py                         download and verify the 45 CHIRPS files
 ADM_Replication_Colab.ipynb
 requirements.txt, environment.json, SHA256.json
 ```
@@ -92,12 +93,27 @@ pip install -r requirements_extract.txt
 python build_panel.py --chirps-dir /path/to/chirps --boundary /path/to/geoBoundaries-PHL-ADM2.geojson --verify-inputs --compare
 ```
 
-- Download `chirps-v3.0.1981.monthly.nc` to `chirps-v3.0.2025.monthly.nc` from the URLs in `episode_v3/source_data/input_manifest.csv` (about 9 GB).
+- Download `chirps-v3.0.1981.monthly.nc` to `chirps-v3.0.2025.monthly.nc` (about 9 GB) with `python download_chirps.py --out chirps`. It reads the URLs and hashes from `episode_v3/source_data/input_manifest.csv`, resumes interrupted downloads and checks every file. On Windows, if you see `CERTIFICATE_VERIFY_FAILED`, run `pip install truststore` first.
 - `--verify-inputs` checks every file against the manifest hashes. `--compare` checks the rebuilt panel and grid against the shipped files and exits with status 1 on any difference.
 - Selection rule: a 0.05 degree CHIRPS cell belongs to the province when its centre falls inside the Nueva Ecija polygon. Cells are numbered NE_0001 onward by latitude, then longitude, both ascending. Rainfall is copied from the files as float32 with no rescaling. A missing value in a selected cell stops the build.
 - Output goes to `build_out/`, and the script does not overwrite the shipped extract.
 - The shipped panel also carries nine columns from an earlier analysis (such as `spi3` and `nino34_anomaly_c`). The pipeline never reads them, and the rebuilt panel omits them.
-- Tested with synthetic CHIRPS-style files only. The script has not yet been run against the real CHIRPS files.
+- Run against the real CHIRPS files on 2 December 2026. All 188 cells, all 540 dates, the coordinates and the grid file match the shipped extract. Rainfall matches exactly for 1981-01 to 2025-09. See the next section for October to December 2025.
+
+### Revised 2025 file
+
+The CHC server now serves a different `chirps-v3.0.2025.monthly.nc` from the one in the manifest.
+
+| | Bytes | SHA256 |
+|---|---|---|
+| Manifest copy (used to build the shipped panel) | 195,385,785 | `b5742c8c5e0a991ce170bc0bede7a4e9fea609d3fede600668192311fc7d8087` |
+| Copy served on 2 December 2026 | 195,548,988 | `abbc1681fa1063fcabc782623bb61bc6fd4287721dbb51d9952afbd271f59e8e` |
+
+The two copies differ only in rainfall for October to December 2025: 564 cell-months (188 cells x 3 months). The mean change over the study area is -2.1 mm in October, +31.5 mm in November and +2.2 mm in December. The largest single change is 101.5 mm. We do not know what CHC changed in the file.
+
+We reran `run_all.py` with the revised rainfall in place of the shipped values. Of the 167 files then in the repository, two differ: the panel and `episode_v3/results/spi3_monthly.csv`. SPI3 changes only for those three months, by at most 0.26, and no month in any cell changes its D, M or N state. `states_monthly.csv` and every downstream result are byte-identical. The shipped panel and results keep the manifest copy.
+
+`download_chirps.py` and `build_panel.py` accept either copy. The manifest lists the first copy and `episode_v3/source_data/chirps_revisions.csv` lists the second. Any other hash is rejected. With the revised copy, `build_panel.py --compare` passes and reports that the rainfall differences lie only in the documented months. That check cannot catch an extraction error inside those three months. The manifest copy is no longer what the CHC URL serves, so an exact match for those three months is not possible from a fresh download.
 
 ## License
 
@@ -111,4 +127,5 @@ Code in this repository is released under the MIT License (`LICENSE`). Third-par
 - Running `episode_core.plots()` reproduced 14 of the 16 PNG figures pixel for pixel. Figures 15 and 16 differ in canvas size by a few pixels.
 - The calendar-audit script and the manuscript-figure script (Figures 1 to 4) are not in this repository.
 - An independent reimplementation of SPI3, state assignment and pattern support reproduced the shipped states (101,144 of 101,144 cell-months) and the three focal pattern supports.
-- Not verified: the rainfall extract against the original CHIRPS files (run `build_panel.py --compare` to check it), and a hosted Colab run.
+- The rainfall extract was checked against the original CHIRPS v3 files with `build_panel.py --compare` (see "Revised 2025 file" above). It matches for 1981-01 to 2025-09. For 2025-10 to 2025-12 it matches the manifest copy of the 2025 file only, not the copy CHC serves now.
+- Not verified: a hosted Colab run.
