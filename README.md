@@ -46,6 +46,7 @@ episode_v3/
 results/          added persistence, window/control, duration/censor, outcome and station checks
 review_supplement/  full selected catalogue, durations, conditional intervals, recomputed tables
 complete_analysis.py, station_check.py, run_all.py
+build_panel.py, requirements_extract.txt   rebuild the rainfall extract from the CHIRPS source files
 ADM_Replication_Colab.ipynb
 requirements.txt, environment.json, SHA256.json
 ```
@@ -82,7 +83,21 @@ The shipped panel is an analysis extract, not the full source products.
 
 `episode_v3/source_data/input_manifest.csv` lists the 47 original source files (45 CHIRPS annual files, the geoBoundaries file and the ONI file) with URLs, sizes and SHA256 hashes.
 
-Known gap: this repository does not include the script that built `monthly_climate_panel.parquet` from the CHIRPS NetCDF files and the boundary. The analysis starts from the supplied extract. Reviewers can verify everything from the extract onward, but not the extraction itself.
+### Rebuilding the rainfall extract
+
+`build_panel.py` rebuilds the rainfall panel from the original CHIRPS v3 monthly NetCDF files and the geoBoundaries file. The analysis pipeline does not need it, because the extract is shipped. It lets you check the extract against the source.
+
+```bash
+pip install -r requirements_extract.txt
+python build_panel.py --chirps-dir /path/to/chirps --boundary /path/to/geoBoundaries-PHL-ADM2.geojson --verify-inputs --compare
+```
+
+- Download `chirps-v3.0.1981.monthly.nc` to `chirps-v3.0.2025.monthly.nc` from the URLs in `episode_v3/source_data/input_manifest.csv` (about 9 GB).
+- `--verify-inputs` checks every file against the manifest hashes. `--compare` checks the rebuilt panel and grid against the shipped files and exits with status 1 on any difference.
+- Selection rule: a 0.05 degree CHIRPS cell belongs to the province when its centre falls inside the Nueva Ecija polygon. Cells are numbered NE_0001 onward by latitude, then longitude, both ascending. Rainfall is copied from the files as float32 with no rescaling. A missing value in a selected cell stops the build.
+- Output goes to `build_out/`, and the script does not overwrite the shipped extract.
+- The shipped panel also carries nine columns from an earlier analysis (such as `spi3` and `nino34_anomaly_c`). The pipeline never reads them, and the rebuilt panel omits them.
+- Tested with synthetic CHIRPS-style files only. The script has not yet been run against the real CHIRPS files.
 
 ## License
 
@@ -96,4 +111,4 @@ Code in this repository is released under the MIT License (`LICENSE`). Third-par
 - Running `episode_core.plots()` reproduced 14 of the 16 PNG figures pixel for pixel. Figures 15 and 16 differ in canvas size by a few pixels.
 - The calendar-audit script and the manuscript-figure script (Figures 1 to 4) are not in this repository.
 - An independent reimplementation of SPI3, state assignment and pattern support reproduced the shipped states (101,144 of 101,144 cell-months) and the three focal pattern supports.
-- Not verified: the rainfall extract against the original CHIRPS files, and a hosted Colab run.
+- Not verified: the rainfall extract against the original CHIRPS files (run `build_panel.py --compare` to check it), and a hosted Colab run.
