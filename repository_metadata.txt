@@ -11,8 +11,5 @@ Funding: No specific grant.
 License: MIT for original code (see LICENSE); source-data terms remain applicable.
 Related manuscript: Same title, journal submission in preparation.
 
-Deposit ADM_Replication_Package.zip in an author-controlled research repository
-such as Zenodo or Mendeley Data. Obtain a public record URL and replace the
-single repository placeholder in the manuscript. A DOI is useful but the supplied
-journal guide requires a repository link, not specifically a DOI.
-No public repository record has been created by this package.
+Public code and data record: https://github.com/jrnmapanao/el-nino-drought-recovery
+No DOI-bearing archive of this repository has been created by this package.
