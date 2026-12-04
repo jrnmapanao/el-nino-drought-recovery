@@ -1,8 +1,8 @@
 Repository deposit metadata
 Title: When the Rains Fail or Return: Sequential Pattern Mining of Drought Onset and Rainfall Recovery during El Niño — data and code
-Creator: Gil R. Orense
-Affiliation: Asian Institute of Management
-Contact: gorense.phdinds2029@aim.edu
+Creators: Gil R. Orense (ORCID 0009-0003-4615-9930); Jay Ryan Mapanao (ORCID 0000-0002-6716-0207); Don Harl C. Malabanan (ORCID 0009-0008-4347-2493)
+Affiliation: Asian Institute of Management; CrisisOps Research, CrisisOps, Inc., USA
+Contact: Gil R. Orense, gil@crisisops.ai
 Resource type: Dataset and software
 Version: 2026-11-16
 Description: Analysis extract and code for a retrospective Nueva Ecija rainfall-state study of 188 CHIRPS v3 grid cells and 13 historical El Niño episodes. Includes original mining results, timing records, 1,999-replicate seasonal Markov and block references, window/control and duration sensitivities, calibration audits and a local climatological consistency check.

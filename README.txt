@@ -1,6 +1,6 @@
 WHEN THE RAINS FAIL OR RETURN
 Replication package, revision 16 November 2026
-Author: Gil R. Orense, Asian Institute of Management
+Authors: Gil R. Orense, Jay Ryan Mapanao, Don Harl C. Malabanan. Asian Institute of Management; CrisisOps Research, CrisisOps, Inc., USA
 
 RUN
 Open ADM_Replication_Colab.ipynb in Colab and upload this ZIP when prompted.
