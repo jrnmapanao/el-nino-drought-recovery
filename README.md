@@ -48,6 +48,7 @@ review_supplement/  full selected catalogue, durations, conditional intervals, r
 complete_analysis.py, station_check.py, run_all.py
 episode_v3/sensitivity_spi_boundary.py     SPI timescale and M/N boundary sensitivity (separate from run_all.py)
 episode_v3/make_time_lapse.py              writes the time-lapse HTML (separate from run_all.py)
+episode_v3/generate_pdis_figures.py       draws manuscript Figures 1 to 4 from saved results (separate from run_all.py)
 build_panel.py, requirements_extract.txt   rebuild the rainfall extract from the CHIRPS source files
 download_chirps.py                         download and verify the 45 CHIRPS files
 ADM_Replication_Colab.ipynb
@@ -63,6 +64,16 @@ python -c "import sys; sys.path.insert(0,'episode_v3'); import episode_core; epi
 ```
 
 This takes a few seconds. `episode_v3/make_time_lapse.py` rewrites `Nueva_Ecija_Episode_Time_Lapse.html` from `spi3_monthly.csv`, the grid and the ONI context file (`python make_time_lapse.py` from `episode_v3`). Its output is byte-identical to the shipped page. `run_all.py` does not run it.
+
+### Manuscript Figures 1 to 4
+
+`episode_v3/generate_pdis_figures.py` draws the four manuscript figures with Matplotlib from saved results (`states_monthly.csv`, `cell_episode_behaviour.csv`, the El Niño event register, the grid and the boundary file). From the repository root:
+
+```bash
+python episode_v3/generate_pdis_figures.py --root episode_v3 --output figures
+```
+
+It writes `Figure_1` to `Figure_4` as PDF and PNG. The PNG files match the submitted figures pixel for pixel (0 differing pixels in all four, on the pinned environment). The script reads saved outputs only and changes no analysis value. `run_all.py` does not run it.
 
 ### Sensitivity to the SPI timescale and the M/N boundary
 
